@@ -1,0 +1,30 @@
+plugins {
+    id 'com.gradleup.shadow' version '8.3.6'
+}
+
+dependencies {
+    implementation project(':common')
+    compileOnly 'org.apache.flink:flink-java:1.20.1'
+    compileOnly 'org.apache.flink:flink-streaming-java:1.20.1'
+    implementation 'org.apache.flink:flink-connector-base:1.20.1'
+    implementation 'org.apache.flink:flink-connector-kafka:3.4.0-1.20'
+    compileOnly 'org.apache.flink:flink-table-common:1.20.1'
+    implementation 'com.datastax.oss:java-driver-core:4.17.0'
+    implementation 'com.fasterxml.jackson.core:jackson-databind:2.18.3'
+    implementation 'org.apache.iceberg:iceberg-flink-runtime-1.20:1.7.1'
+    implementation 'org.apache.iceberg:iceberg-aws-bundle:1.7.1'
+    implementation 'org.apache.hadoop:hadoop-common:3.3.6'
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
+}
+
+tasks.shadowJar {
+    archiveClassifier.set('all')
+    zip64 true
+    mergeServiceFiles()
+    dependencies {
+        exclude(dependency('org.apache.flink:flink-java:.*'))
+        exclude(dependency('org.apache.flink:flink-streaming-java:.*'))
+        exclude(dependency('org.apache.flink:flink-core:.*'))
+        exclude(dependency('org.apache.flink:flink-clients:.*'))
+    }
+}

@@ -1,0 +1,3 @@
+rootProject.name = 'telemetry-platform'
+
+include 'common', 'producer', 'stream-job', 'consumer-api'

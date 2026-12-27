@@ -1,0 +1,11 @@
+global:
+  scrape_interval: 10s
+scrape_configs:
+  - job_name: producer
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets: ["producer:8080"]
+  - job_name: consumer-api
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets: ["consumer-api:8080"]

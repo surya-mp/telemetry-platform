@@ -1,0 +1,9 @@
+spring:
+  application.name: telemetry-consumer-api
+management:
+  endpoints.web.exposure.include: health,info,prometheus
+  prometheus.metrics.export.enabled: true
+telemetry:
+  cassandra:
+    host: ${CASSANDRA_HOST:localhost}
+    port: ${CASSANDRA_PORT:9042}

@@ -1,0 +1,20 @@
+spring:
+  application.name: telemetry-producer
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    producer:
+      acks: all
+      properties:
+        enable.idempotence: true
+management:
+  endpoints.web.exposure.include: health,info,prometheus
+  prometheus.metrics.export.enabled: true
+telemetry:
+  kafka.raw-topic: ${RAW_EVENTS_TOPIC:telemetry.raw.v1}
+  synthetic:
+    events-per-second: ${EVENTS_PER_SECOND:100}
+    invalid-rate: ${INVALID_RATE:0.01}
+    duplicate-rate: ${DUPLICATE_RATE:0.02}
+    user-cardinality: ${USER_CARDINALITY:10000}
+    content-cardinality: ${CONTENT_CARDINALITY:500}
+    tick-ms: 100
